@@ -1,0 +1,45 @@
+Day 36:
+==========
+
+a) Constructor Overloading
+=================================
+Constructor overloading means having multiple constructors with the same name (__init__) but different parameters.
+Python does not support traditional constructor overloading.
+If more than one __init__ is defined, the last one overrides the previous ones.
+
+Example (Not Supported):
+class Test:
+    def __init__(self, a):
+        print("One argument")
+
+    def __init__(self, a, b):
+        print("Two arguments")
+
+t = Test(10, 20)   # Works
+# Test(10) → Error
+
+Key Points:
+Python allows only one __init__
+Use alternative techniques for flexibility
+
+
+b) Constructor Overloading Using Default Arguments
+=========================================================
+Default arguments help simulate constructor overloading by making parameters optional.
+
+Example:
+class Student:
+    def __init__(self, name, age=18):
+        self.name = name
+        self.age = age
+
+s1 = Student("Nikhil")
+s2 = Student("Nikhil", 22)
+
+print(s1.name, s1.age)
+print(s2.name, s2.age)
+
+Key Points:
+Single constructor handles multiple cases
+Clean and Pythonic approach
+Commonly used in real-world programs
